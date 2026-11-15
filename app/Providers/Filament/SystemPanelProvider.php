@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Modules\ModulePanels;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -28,7 +29,7 @@ class SystemPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        return $panel
+        $panel
             ->id('system')
             ->path('system')
             ->brandName(config('app.name').' · System')
@@ -64,5 +65,7 @@ class SystemPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+
+        return ModulePanels::discover($panel, 'System');
     }
 }

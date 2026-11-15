@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Modules\ModulePanels;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
@@ -79,6 +80,6 @@ class AdminPanelProvider extends PanelProvider
             $panel->emailVerification();
         }
 
-        return $panel;
+        return ModulePanels::discover($panel, 'Admin');
     }
 }
