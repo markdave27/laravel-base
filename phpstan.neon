@@ -9,3 +9,8 @@ parameters:
         - database
         - routes
         - Modules
+    excludePaths:
+        - Modules/*/tests/*
+    configDirectories:
+        - config
+        - Modules/*/config
